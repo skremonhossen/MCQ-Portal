@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheikh Remon | HSC & Medical Mock Exam Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f6;--card:#ffffff;--ink:#0f172a;--mute:#5b677a;--line:#e2e8f0;
+  --brand:#0f766e;--brand-dark:#115e59;--brand-soft:#ccfbf1;
+  --accent:#7e22ce;--accent-soft:#f3e8ff;
+  --ok:#15803d;--ok-bg:#dcfce7;
+  --bad:#b91c1c;--bad-bg:#fee2e2;
+  --skip:#b45309;--skip-bg:#fef3c7;
+  --bar:#0b1120;--bar-card:#111827;--bar-ink:#f8fafc;--bar-line:#1f2937
+}
+body.dark{
+  --bg:#0b1120;--card:#111827;--ink:#f8fafc;--mute:#94a3b8;--line:#1f2937;
+  --brand:#14b8a6;--brand-dark:#0d9488;--brand-soft:#134e4a;
+  --accent:#c084fc;--accent-soft:#3b0764;
+  --ok:#4ade80;--ok-bg:#052e16;
+  --bad:#f87171;--bad-bg:#450a0a;
+  --skip:#fbbf24;--skip-bg:#451a03
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;padding-bottom:92px;transition:background .2s,color .2s}
+header{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px}
+.h-wrap{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-box{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{background:var(--brand);color:#fff;font-weight:700;padding:4px 10px;border-radius:10px;font-size:18px;letter-spacing:.3px}
+.brand-sub{font-size:12px;color:var(--mute);line-height:1.2}
+.h-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.icon-btn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.icon-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{max-width:760px;margin:14px auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.sec-title{font-size:18px;font-weight:700;margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 14px}
+.step-bar{height:5px;border-radius:99px;background:var(--line)}
+.step-bar.done{background:var(--brand)}
+
+.topic-list{display:flex;flex-direction:column;gap:8px}
+.topic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;width:100%;text-align:left;color:var(--ink);font:inherit}
+.topic-row:hover{border-color:var(--brand)}
+.topic-row.picked{border-color:var(--brand);background:var(--brand-soft)}
+.topic-left{display:flex;align-items:center;gap:10px;font-weight:600}
+.chk{width:20px;height:20px;border-radius:6px;border:2px solid var(--mute);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.picked .chk{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.std-grid{display:flex;flex-direction:column;gap:8px}
+.std-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.std-btn.on{border-color:var(--brand);background:var(--brand-soft)}
+
+.seg-3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg-3 button{background:var(--card);color:var(--ink);border:0;padding:10px 8px;font:inherit;font-weight:700;cursor:pointer}
+.seg-3 button.on{background:#6b21a8;color:#fff}
+
+.bottom-dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);padding:10px 14px}
+.dock-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{opacity:.95}
+.btn.alt{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.sm{padding:6px 12px;font-size:14px}
+
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.q-num{font-weight:700;font-size:17px}
+.q-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;margin:7px 0;font:inherit}
+button.opt{cursor:pointer}
+.opt-l{display:flex;align-items:center;gap:10px}
+.opt-badge{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mute);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.opt.sel .opt-badge{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);font-weight:700}
+.opt.right .opt-badge{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .opt-badge{background:var(--bad);border-color:var(--bad);color:#fff}
+
+.exam-foot{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#065f46;color:#fff;padding:10px 14px;box-shadow:0 -2px 10px rgba(0,0,0,.18)}
+.ef-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.timer-txt{font-size:18px;font-variant-numeric:tabular-nums}
+.sub-btn{background:#fff;color:#065f46;border:0;border-radius:9px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+
+.rep-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.rep-box{border-radius:12px;padding:12px;color:#fff;text-align:center}
+.rep-box.m{background:#059669}
+.rep-box.a{background:#7e22ce}
+.rep-box.t{background:#0284c7}
+.rep-box b{display:block;font-size:22px}
+.rep-box span{font-size:12px;opacity:.95}
+.rep-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.r-pill{border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700;text-align:center;border:1px solid var(--line)}
+.r-pill.ok{background:var(--ok-bg);color:var(--ok)}
+.r-pill.sk{background:var(--skip-bg);color:var(--skip)}
+.r-pill.bd{background:var(--bad-bg);color:var(--bad)}
+
+.exp-acc{margin-top:10px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
+.exp-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--brand-soft);color:var(--ink);border:0;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.exp-body{padding:10px 12px;font-size:14px;display:none}
+.exp-acc.open .exp-body{display:block}
+
+.pal-fab{position:fixed;right:14px;bottom:64px;z-index:26;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.drawer-bg.open{display:flex}
+.drawer{background:var(--card);width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:16px;max-height:70vh;overflow:auto}
+.pal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:10px}
+.pal-btn{height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pal-btn.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+
+label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:10px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.warn-bar{background:var(--skip-bg);color:var(--skip);border:1px solid var(--skip);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+@media print{header,.bottom-dock,.exam-foot,.pal-fab,.np{display:none!important}}
+</style>
+</head>
+<body class="dark">
+<header>
+  <div class="h-wrap">
+    <div class="brand-box" id="goHome">
+      <div class="logo-mark">SR</div>
+      <div>
+        <div style="font-weight:700;font-size:15px">Sheikh Remon</div>
+        <div class="brand-sub">MBBS (2021–22), CMC · HSC &amp; Medical</div>
+      </div>
+    </div>
+    <div class="h-actions">
+      <button class="icon-btn on" id="navExam">মক পরীক্ষা</button>
+      <button class="icon-btn" id="navAdmin">+ প্রশ্ন যুক্ত করো</button>
+      <button class="icon-btn" id="toggleTheme" title="Theme">☀/☾</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="drawer-bg" id="palDrawer">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>প্রশ্ন লিস্ট (Jump to Question)</b>
+      <button class="btn alt sm" id="closeDrawer">বন্ধ করো</button>
+    </div>
+    <div class="pal-grid" id="palGrid"></div>
+  </div>
+</div>
+
+<script>
+const DB_KEY = "sheikh_remon_cmc_chorcha_v1";
+
+const SUBJECT_CATALOG = [
+  { id: "biology", label: "জীববিজ্ঞান", icon: "🧬", chapters: ["কোষ ও কোষের গঠন", "কোষ বিভাজন", "ভাইরাস ও ব্যাকটেরিয়া", "নগ্নবীজী ও আবৃতবীজী", "মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", "রক্ত ও সঞ্চালন"] },
+  { id: "chemistry", label: "রসায়ন", icon: "⚗️", chapters: ["গুণগত রসায়ন", "মৌলের পর্যায়বৃত্ত ধর্ম", "রাসায়নিক বন্ধন", "পরিমাণগত রসায়ন", "জৈব রসায়ন"] },
+  { id: "physics", label: "পদার্থবিজ্ঞান", icon: "🧲", chapters: ["ভৌতজগত ও পরিমাপ", "ভেক্টর", "গতিবিদ্যা", "নিউটনিয়ান বলবিদ্যা", "কাজ, ক্ষমতা ও শক্তি", "মহাকর্ষ ও অভিকর্ষ", "পদার্থের গাঠনিক ধর্ম", "পর্যায়বৃত্ত গতি", "তরঙ্গ"] },
+  { id: "english", label: "English", icon: "Aa", chapters: ["Right Form of Verbs", "Preposition & Appropriate Preposition", "Voice & Narration", "Vocabulary & Synonyms"] },
+  { id: "gk", label: "সাধারণ জ্ঞান", icon: "🧠", chapters: ["বাংলাদেশ বিষয়াবলি", "আন্তর্জাতিক বিষয়াবলি", "সাম্প্রতিক তথ্য"] },
+  { id: "ict", label: "তথ্য ও যোগাযোগ প্রযুক্তি", icon: "💻", chapters: ["সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", "ওয়েব ডিজাইন ও HTML", "প্রোগ্রামিং ভাষা (C)"] }
+];
+
+const SEED_QUESTIONS = [
+  { id:"q1", subject:"biology", chapter:"ভাইরাস ও ব্যাকটেরিয়া", standard:"Medical", type:"MCQ", q:"হিমোজয়েন পাওয়া যায় কোনটিতে?", o:["RBC","মশকীর লালায়","যকৃতে","ক্রপে"], a:0, e:"এরিত্রোসাইটিক সাইজোগনি বা লোহিত রক্ত কণিকার সংঘটিত সাইজোগনির ক্ষেত্রে অ্যামিবয়েড ট্রফোজয়েট দশার কোষস্থ নিউক্লিয়াস বিভাজিত হয়ে সাইজন্ট গঠন করে এবং এর সাইটোপ্লাজমে 'হিমোজয়েন' নামক বর্জ্য পদার্থ জমা হয়।" },
+  { id:"q2", subject:"biology", chapter:"ভাইরাস ও ব্যাকটেরিয়া", standard:"Medical", type:"MCQ", q:"মশকীর লালাগ্রন্থিতে ম্যালেরিয়া জীবাণুর কোন দশা পাওয়া যায়?", o:["স্পোরোজোয়েট","ট্রফোজয়েট","ক্রিপ্টোজয়েট","মেরোজয়েট"], a:0, e:"মশকীর লালাগ্রন্থিতে সঞ্চিত সংক্রামক দশা হলো স্পোরোজোয়েট, যা মানুষের রক্তে প্রবেশ করে।" },
+  { id:"q3", subject:"biology", chapter:"কোষ ও কোষের গঠন", standard:"Academic", type:"MCQ", q:"নিচের কোন অঙ্গাণুটিকে কোষের 'পাওয়ার হাউস' বলা হয়?", o:["রাইবোজোম","মাইটোকন্ড্রিয়া","গলগি বডি","লাইসোসোম"], a:1, e:"মাইটোকন্ড্রিয়ায় ক্রেবস চক্র ও ইলেকট্রন ট্রান্সপোর্ট চেইনের মাধ্যমে ATP উৎপন্ন হয়।" },
+  { id:"q4", subject:"biology", chapter:"রক্ত ও সঞ্চালন", standard:"Medical", type:"MCQ", q:"মানবদেহের স্বাভাবিক রক্তচাপ (mmHg) সাধারণত কত?", o:["120/80","140/90","100/60","150/100"], a:0, e:"স্বাস্থ্যবান প্রাপ্তবয়স্ক মানুষের স্বাভাবিক সিস্টোলিক চাপ ১২০ mmHg এবং ডায়াস্টোলিক চাপ ৮০ mmHg।" },
+  { id:"q5", subject:"chemistry", chapter:"গুণগত রসায়ন", standard:"Medical", type:"MCQ", q:"নিচের কোন আয়নটি সর্বাপেক্ষা মন্থর গতিতে শোষিত হয়?", o:["K⁺","NO₃⁻","Ca²⁺","PO₄³⁻"], a:2, e:"K⁺ ও NO₃⁻ আয়ন দ্রুত গতিতে এবং Ca²⁺ ও SO₄²⁻ আয়ন অপেক্ষাকৃত মন্থর গতিতে শোষিত হয়।" },
+  { id:"q6", subject:"chemistry", chapter:"মৌলের পর্যায়বৃত্ত ধর্ম", standard:"Varsity", type:"MCQ", q:"পর্যায় সারণিতে বাম থেকে ডানে গেলে সাধারণত পরমাণুর আকার কীভাবে পরিবর্তিত হয়?", o:["বাড়ে","কমে","অপরিবর্তিত থাকে","প্রথমে বাড়ে পরে কমে"], a:1, e:"একই পর্যায়ে বাম থেকে ডানে গেলে নিউক্লিয়ার চার্জ বাড়ে কিন্তু প্রধান শক্তিস্তর একই থাকায় আকার ছোট হয়।" },
+  { id:"physics", chapter:"ভেক্টর", standard:"Engineering", type:"MCQ", q:"দুটি সমান মানের ভেক্টরের লব্ধি কখন ভেক্টরদ্বয়ের মানের সমান হবে?", o:["0° কোণে","60° কোণে","90° কোণে","120° কোণে"], a:3, e:"R = 2P cos(θ/2) = P হলে cos(θ/2) = 1/2 ⇒ θ = 120°।" },
+  { id: "q8", subject:"physics", chapter:"নিউটনিয়ান বলবিদ্যা", standard:"Academic", type:"MCQ", q:"ভরবেগের পরিবর্তনের হার কিসের সমানুপাতিক?", o:["প্রযুক্ত বলের","ত্বরণের","বেগের","স্বরণের"], a:0, e:"নিউটনের গতির দ্বিতীয় সূত্রানুযায়ী, বস্তুর ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক।" },
+  { id: "q9", subject:"english", chapter:"Right Form of Verbs", standard:"Medical", type:"MCQ", q:"Each of the students ___ given a handout.", o:["are","were","is","have"], a:2, e:"'Each of + plural noun' এর পর verb singular হয়; তাই 'is' সঠিক।" },
+  { id: "q10", subject:"gk", chapter:"বাংলাদেশ বিষয়াবলি", standard:"Medical", type:"MCQ", q:"বাংলাদেশের সংবিধান কবে গৃহীত হয়?", o:["১৬ ডিসেম্বর ১৯৭১","৪ নভেম্বর ১৯৭২","২৬ মার্চ ১৯৭১","১৭ এপ্রিল ১৯৭১"], a:1, e:"গণপরিষদে বাংলাদেশের সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২ এবং কার্যকর হয় ১৬ ডিসেম্বর ১৯৭২।" }
+];
+
+function loadStore(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(DB_KEY));
+    if(raw && Array.isArray(raw.questions) && raw.questions.length){
+      return {
+        questions: raw.questions,
+        wrongIds: Array.isArray(raw.wrongIds) ? raw.wrongIds : [],
+        history: Array.isArray(raw.history) ? raw.history : []
+      };
+    }
+  }catch(_){}
+  return { questions: SEED_QUESTIONS.slice(), wrongIds: [], history: [] };
+}
+
+function saveStore(st){
+  try{ localStorage.setItem(DB_KEY, JSON.stringify(st)); }catch(_){}
+}
+
+let state = {
+  page: "exam",
+  step: 1,
+  studentName: "",
+  studentTarget: "Medical",
+  selectedSubjects: ["biology"],
+  selectedChapters: ["ভাইরাস ও ব্যাকটেরিয়া", "কোষ ও কোষের গঠন"],
+  standard: "ALL",
+  qType: "MCQ",
+  qCount: 10,
+  mins: 15,
+  onlyWrong: false,
+  examSession: null,
+  lastReport: null,
+  timer: null
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const fmtClock = sec => {
+  const s = Math.max(0, sec | 0);
+  return String((s / 60) | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+};
+
+function render(){
+  clearInterval(state.timer);
+  $("#navExam").classList.toggle("on", state.page === "exam");
+  $("#navAdmin").classList.toggle("on", state.page === "admin");
+
+  if(state.page === "admin"){
+    renderAdmin();
+    return;
+  }
+  if(state.examSession){
+    renderRunningExam();
+    return;
+  }
+  if(state.lastReport){
+    renderAutoReport(state.lastReport);
+    return;
+  }
+  if(state.step === 1) renderStep1();
+  else if(state.step === 2) renderStep2();
+  else renderStep3();
+}
+
+function getPoolCount(){
+  const db = loadStore();
+  let pool = db.questions.filter(q => state.selectedSubjects.includes(q.subject));
+  if(state.selectedChapters.length){
+    const byCh = pool.filter(q => state.selectedChapters.includes(q.chapter));
+    if(byCh.length) pool = byCh;
+  }
+  if(state.standard !== "ALL"){
+    const byStd = pool.filter(q => q.standard === state.standard);
+    if(byStd.length) pool = byStd;
+  }
+  if(state.onlyWrong){
+    const wSet = new Set(db.wrongIds);
+    pool = pool.filter(q => wSet.has(q.id));
+  }
+  return pool;
+}
+
+function renderStep1(){
+  const db = loadStore();
+  $("#app").innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <h2 class="sec-title" style="margin:0">মক পরীক্ষা · টপিক সিলেক্ট করো</h2>
+          <div class="mute">লগ-ইন ছাড়াই HSC ও Medical Admission স্টাইলে পরীক্ষা দাও</div>
+        </div>
+        <span class="pill">১/৩ স্টেপস</span>
+      </div>
+      <div class="stepper">
+        <div class="step-bar done"></div>
+        <div class="step-bar"></div>
+        <div class="step-bar"></div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>শিক্ষার্থীর নাম (ঐচ্ছিক)</label>
+          <input id="inpName" value="${esc(state.studentName)}" placeholder="যেমন: শিহাব / সুদীপা">
+        </div>
+        <div>
+          <label>প্রস্তুতি ট্র্যাক</label>
+          <select id="selTrack">
+            <option value="Medical" ${state.studentTarget==="Medical"?"selected":""}>Medical Admission</option>
+            <option value="HSC Academic" ${state.studentTarget==="HSC Academic"?"selected":""}>HSC Academic</option>
+            <option value="Varsity" ${state.studentTarget==="Varsity"?"selected":""}>Varsity / Engineering</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-list">
+      ${SUBJECT_CATALOG.map(sub => {
+        const isPicked = state.selectedSubjects.includes(sub.id);
+        const totalQ = db.questions.filter(q => q.subject === sub.id).length;
+        return `
+          <button type="button" class="topic-row ${isPicked ? "picked" : ""}" data-sub="${sub.id}">
+            <span class="topic-left">
+              <span class="chk">${isPicked ? "✓" : ""}</span>
+              <span style="font-size:20px">${sub.icon}</span>
+              <span>${esc(sub.label)}</span>
+            </span>
+            <span class="pill">${totalQ} প্রশ্ন</span>
+          </button>
+        `;
+      }).join("")}
+    </div>
+
+    ${state.selectedSubjects.map(sid => {
+      const sub = SUBJECT_CATALOG.find(x => x.id === sid);
+      if(!sub) return "";
+      return `
+        <div class="card" style="margin-top:12px">
+          <div style="font-weight:700;margin-bottom:8px">${sub.icon} ${esc(sub.label)} — অধ্যায়সমূহ</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${sub.chapters.map(ch => {
+              const on = state.selectedChapters.includes(ch);
+              return `<button type="button" class="icon-btn ${on ? "on" : ""}" data-ch="${esc(ch)}">${on ? "✓ " : ""}${esc(ch)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }).join("")}
+
+    <div class="bottom-dock">
+      <div class="dock-in">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="mute">প্রশ্ন সংখ্যা</span>
+          <input id="inpCount" type="number" min="1" max="50" value="${state.qCount}" style="width:74px;margin:0;padding:6px 8px">
+        </div>
+        <button class="btn" id="toStep2">এগিয়ে যাও →</button>
+      </div>
+    </div>
+  `;
+
+  $("#inpName").oninput = e => state.studentName = e.target.value;
+  $("#selTrack").onchange = e => state.studentTarget = e.target.value;
+  $("#inpCount").oninput = e => state.qCount = Math.max(1, +e.target.value || 10);
+
+  document.querySelectorAll("[data-sub]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.sub;
+      if(state.selectedSubjects.includes(id)){
+        if(state.selectedSubjects.length > 1){
+          state.selectedSubjects = state.selectedSubjects.filter(x => x !== id);
+        }
+      } else {
+        state.selectedSubjects.push(id);
+      }
+      renderStep1();
+    };
+  });
+
+  document.querySelectorAll("[data-ch]").forEach(btn => {
+    btn.onclick = () => {
+      const ch = btn.dataset.ch;
+      if(state.selectedChapters.includes(ch)){
+        state.selectedChapters = state.selectedChapters.filter(x => x !== ch);
+      } else {
+        state.selectedChapters.push(ch);
+      }
+      renderStep1();
+    };
+  });
+
+  $("#toStep2").onclick = () => {
+    state.step = 2;
+    render();
+  };
+}
+
+function renderStep2(){
+  const standards = [
+    { key: "ALL", title: "সব স্ট্যান্ডার্ড (All)" },
+    { key: "Medical", title: "Medical" },
+    { key: "Academic", title: "Academic" },
+    { key: "Varsity", title: "Varsity" },
+    { key: "Engineering", title: "Engineering" }
+  ];
+
+  $("#app").innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="icon-btn" id="back1">←</button>
+          <h2 class="sec-title" style="margin:0">প্রশ্নের স্ট্যান্ডার্ড</h2>
+        </div>
+        <span class="pill">২/৩ স্টেপস</span>
+      </div>
+      <div class="stepper">
+        <div class="step-bar done"></div>
+        <div class="step-bar done"></div>
+        <div class="step-bar"></div>
+      </div>
+      <div class="std-grid">
+        ${standards.map(s => `
+          <button type="button" class="std-btn ${state.standard === s.key ? "on" : ""}" data-std="${s.key}">
+            <span>${s.title}</span>
+            <span>${state.standard === s.key ? "✓" : "○"}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="bottom-dock">
+      <div class="dock-in">
+        <button class="btn alt" id="back1b">আগের ধাপ</button>
+        <button class="btn" id="toStep3">এগিয়ে যাও →</button>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll("[data-std]").forEach(b => {
+    b.onclick = () => { state.standard = b.dataset.std; renderStep2(); };
+  });
+  $("#back1").onclick = $("#back1b").onclick = () => { state.step = 1; render(); };
+  $("#toStep3").onclick = () => { state.step = 3; render(); };
+}
+
+function renderStep3(){
+  const pool = getPoolCount();
+  const db = loadStore();
+
+  $("#app").innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="icon-btn" id="back2">←</button>
+          <h2 class="sec-title" style="margin:0">নিশ্চিত করো</h2>
+        </div>
+        <span class="pill">৩/৩ স্টেপস</span>
+      </div>
+      <div class="stepper">
+        <div class="step-bar done"></div>
+        <div class="step-bar done"></div>
+        <div class="step-bar done"></div>
+      </div>
+
+      <label>প্রশ্নের ধরণ</label>
+      <div class="seg-3">
+        ${["MCQ", "CQ", "WRITTEN"].map(tp => `
+          <button type="button" class="${state.qType === tp ? "on" : ""}" data-tp="${tp}">${tp}</button>
+        `).join("")}
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>মোট প্রশ্ন সংখ্যা (উপলব্ধ ${pool.length}টি)</label>
+          <input id="cCount" type="number" min="1" max="100" value="${state.qCount}">
+        </div>
+        <div>
+          <label>মোট সময় (মিনিট)</label>
+          <input id="cMins" type="number" min="1" max="180" value="${state.mins}">
+        </div>
+      </div>
+
+      <div class="topic-row ${state.onlyWrong ? "picked" : ""}" id="tglWrong" style="margin-bottom:10px">
+        <span>সিলেক্টেড টপিকের পূর্বের ভুল করা প্রশ্নসমূহ (${db.wrongIds.length}টি সেভ আছে)</span>
+        <span class="chk">${state.onlyWrong ? "✓" : ""}</span>
+      </div>
+
+      <div class="card" style="background:var(--bg);margin:0">
+        <div class="mute"><b>সিলেক্টেড টপিকস:</b> ${state.selectedChapters.length ? esc(state.selectedChapters.join(", ")) : "সব অধ্যায়"} · <b>স্ট্যান্ডার্ড:</b> ${esc(state.standard)}</div>
+      </div>
+    </div>
+
+    ${db.history.length ? `
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:6px">সাম্প্রতিক ফলাফল</div>
+        ${db.history.slice(0, 5).map(h => `
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)">
+            <span>${esc(h.name)} · ${esc(h.standard)}</span>
+            <b>${h.score}/${h.total} (${h.accuracy}%)</b>
+          </div>
+        `).join("")}
+      </div>
+    ` : ""}
+
+    <div class="bottom-dock">
+      <div class="dock-in">
+        <span class="mute">সময়: <b>${state.mins}</b> মিনিট · প্রশ্ন: <b>${Math.min(state.qCount, Math.max(1, pool.length))}</b></span>
+        <button class="btn" id="startNow">পরীক্ষা শুরু করো</button>
+      </div>
+    </div>
+  `;
+
+  $("#back2").onclick = () => { state.step = 2; render(); };
+  document.querySelectorAll("[data-tp]").forEach(b => {
+    b.onclick = () => { state.qType = b.dataset.tp; renderStep3(); };
+  });
+  $("#cCount").oninput = e => state.qCount = Math.max(1, +e.target.value || 10);
+  $("#cMins").oninput = e => state.mins = Math.max(1, +e.target.value || 10);
+  $("#tglWrong").onclick = () => { state.onlyWrong = !state.onlyWrong; renderStep3(); };
+
+  $("#startNow").onclick = () => {
+    const dbNow = loadStore();
+    let candidates = dbNow.questions.filter(q => state.selectedSubjects.includes(q.subject));
+    if(state.selectedChapters.length){
+      const matchCh = candidates.filter(q => state.selectedChapters.includes(q.chapter));
+      if(matchCh.length) candidates = matchCh;
+    }
+    if(state.standard !== "ALL"){
+      const matchStd = candidates.filter(q => q.standard === state.standard);
+      if(matchStd.length) candidates = matchStd;
+    }
+    if(state.onlyWrong && dbNow.wrongIds.length){
+      const wSet = new Set(dbNow.wrongIds);
+      const matchW = candidates.filter(q => wSet.has(q.id));
+      if(matchW.length) candidates = matchW;
+    }
+    if(!candidates.length) candidates = dbNow.questions.slice();
+
+    const shuffled = candidates.slice().sort(() => Math.random() - .5);
+    const chosen = shuffled.slice(0, Math.min(state.qCount, shuffled.length));
+
+    state.examSession = {
+      name: (state.studentName || "").trim() || "Examinee",
+      target: state.studentTarget,
+      standard: state.standard,
+      questions: chosen,
+      answers: {},
+      leftSec: state.mins * 60,
+      startedAt: Date.now()
+    };
+    state.lastReport = null;
+    render();
+  };
+}
+
+function renderRunningExam(){
+  const sess = state.examSession;
+  if(!sess) return;
+  const ansCount = Object.keys(sess.answers).length;
+
+  clearInterval(state.timer);
+  state.timer = setInterval(() => {
+    if(!state.examSession) return;
+    state.examSession.leftSec--;
+    const el = $("#liveClock");
+    if(el) el.textContent = fmtClock(state.examSession.leftSec);
+    if(state.examSession.leftSec <= 0){
+      finishExam(true);
+    }
+  }, 1000);
+
+  $("#app").innerHTML = `
+    <div class="card" style="text-align:center;padding:10px">
+      <div style="font-weight:700">মক পরীক্ষা · ${esc(sess.name)}</div>
+      <div class="mute">সময়: ${state.mins} মিনিট · নেগেটিভ মার্ক: 0.25 · ${esc(sess.target)}</div>
+    </div>
+
+    ${sess.questions.map((q, i) => {
+      const picked = sess.answers[i];
+      return `
+        <div class="q-card" id="qbox_${i}">
+          <div class="q-head">
+            <span class="q-num">${i + 1}. ${esc(q.q)}</span>
+            <span class="q-meta">
+              <span class="pill">${esc(q.standard)}</span>
+              <span class="pill">${esc(q.chapter)}</span>
+            </span>
+          </div>
+          ${q.o.map((opt, oi) => `
+            <button type="button" class="opt ${picked === oi ? "sel" : ""}" data-qi="${i}" data-oi="${oi}">
+              <span class="opt-l">
+                <span class="opt-badge">${"কখগঘ"[oi]}</span>
+                <span>${esc(opt)}</span>
+              </span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }).join("")}
+
+    <button type="button" class="pal-fab" id="openPal">⊞ প্রশ্ন লিস্ট</button>
+
+    <div class="exam-foot">
+      <div class="ef-in">
+        <span class="timer-txt" id="liveClock">${fmtClock(sess.leftSec)}</span>
+        <button type="button" class="sub-btn" id="btnSubmitExam">জমা দাও</button>
+        <span>${ansCount} / ${sess.questions.length}</span>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll("[data-qi]").forEach(btn => {
+    btn.onclick = () => {
+      const qi = +btn.dataset.qi;
+      const oi = +btn.dataset.oi;
+      sess.answers[qi] = oi;
+      renderRunningExam();
+    };
+  });
+
+  $("#openPal").onclick = () => {
+    $("#palGrid").innerHTML = sess.questions.map((_, i) => `
+      <button type="button" class="pal-btn ${sess.answers[i] !== undefined ? "done" : ""}" data-jump="${i}">${i + 1}</button>
+    `).join("");
+    document.querySelectorAll("[data-jump]").forEach(jb => {
+      jb.onclick = () => {
+        $("#palDrawer").classList.remove("open");
+        const targetEl = $(`#qbox_${jb.dataset.jump}`);
+        if(targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    });
+    $("#palDrawer").classList.add("open");
+  };
+
+  $("#closeDrawer").onclick = () => $("#palDrawer").classList.remove("open");
+  $("#btnSubmitExam").onclick = () => {
+    if(confirm("পরীক্ষা জমা দিতে চাও?")) finishExam(false);
+  };
+}
+
+function finishExam(autoSubmitted){
+  clearInterval(state.timer);
+  const sess = state.examSession;
+  if(!sess) return;
+
+  let right = 0, wrong = 0, skip = 0;
+  const newWrongIds = [];
+
+  sess.questions.forEach((q, i) => {
+    const u = sess.answers[i];
+    if(u === undefined) skip++;
+    else if(u === q.a) right++;
+    else {
+      wrong++;
+      if(q.id) newWrongIds.push(q.id);
+    }
+  });
+
+  const total = sess.questions.length;
+  const rawScore = right - wrong * 0.25;
+  const score = Math.round(rawScore * 100) / 100;
+  const attempted = right + wrong;
+  const accuracy = attempted ? Math.round((right / attempted) * 100) : 0;
+  const spentSec = Math.max(1, state.mins * 60 - sess.leftSec);
+  const spentMin = Math.max(1, Math.round(spentSec / 60));
+
+  const db = loadStore();
+  const mergedWrong = Array.from(new Set([...db.wrongIds, ...newWrongIds]));
+  db.wrongIds = mergedWrong;
+  db.history.unshift({
+    name: sess.name,
+    target: sess.target,
+    standard: sess.standard,
+    score,
+    total,
+    accuracy,
+    at: Date.now()
+  });
+  saveStore(db);
+
+  state.lastReport = {
+    name: sess.name,
+    target: sess.target,
+    standard: sess.standard,
+    autoSubmitted,
+    score,
+    total,
+    accuracy,
+    spentMin,
+    right,
+    wrong,
+    skip,
+    questions: sess.questions,
+    answers: sess.answers
+  };
+  state.examSession = null;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderAutoReport(rep){
+  $("#app").innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h2 class="sec-title" style="margin:0">মক পরীক্ষা · অটো রিপোর্ট</h2>
+          <div class="mute">${esc(rep.name)} · ${esc(rep.target)} (${esc(rep.standard)})${rep.autoSubmitted ? " · সময় শেষ হওয়ায় অটো-সাবমিট" : ""}</div>
+        </div>
+        <div class="np" style="display:flex;gap:6px">
+          <button type="button" class="btn alt sm" onclick="window.print()">PDF / Print</button>
+          <button type="button" class="btn sm" id="newExamBtn">নতুন পরীক্ষা</button>
+        </div>
+      </div>
+
+      <div class="rep-top">
+        <div class="rep-box m">
+          <b>${rep.score} / ${rep.total}</b>
+          <span>✓ মার্কস</span>
+        </div>
+        <div class="rep-box a">
+          <b>${rep.accuracy}%</b>
+          <span>✓ একুরেসি</span>
+        </div>
+        <div class="rep-box t">
+          <b>${rep.spentMin} মিনিট</b>
+          <span>⏱ সময় নিয়েছ</span>
+        </div>
+      </div>
+
+      <div class="rep-sub">
+        <div class="r-pill ok">● ${rep.right} সঠিক</div>
+        <div class="r-pill sk">● ${rep.skip} স্কিপ</div>
+        <div class="r-pill bd">● ${rep.wrong} ভুল</div>
+      </div>
+    </div>
+
+    ${rep.questions.map((q, i) => {
+      const u = rep.answers[i];
+      const qMarks = u === undefined ? "0 / 1" : (u === q.a ? "+1 / 1" : "-0.25 / 1");
+      return `
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-num">${i + 1}. ${esc(q.q)}</span>
+            <span class="pill">${qMarks}</span>
+          </div>
+          ${q.o.map((opt, oi) => {
+            let cls = "";
+            let tag = "";
+            if(oi === q.a){ cls = "right"; tag = "✓ সঠিক"; }
+            else if(u === oi){ cls = "wrong"; tag = "✕ তোমার উত্তর"; }
+            return `
+              <div class="opt ${cls}">
+                <span class="opt-l">
+                  <span class="opt-badge">${"কখগঘ"[oi]}</span>
+                  <span>${esc(opt)}</span>
+                </span>
+                <span style="font-size:12px;font-weight:700">${tag}</span>
+              </div>
+            `;
+          }).join("")}
+
+          <div class="exp-acc open" id="exp_${i}">
+            <button type="button" class="exp-head" data-exp="${i}">
+              <span>◎ ব্যাখ্যা (Solution &amp; Note)</span>
+              <span>▾</span>
+            </button>
+            <div class="exp-body">
+              ${esc(q.e || "সঠিক উত্তর হলো " + "কখগঘ"[q.a] + ". " + q.o[q.a])}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("")}
+  `;
+
+  document.querySelectorAll("[data-exp]").forEach(btn => {
+    btn.onclick = () => {
+      const box = $(`#exp_${btn.dataset.exp}`);
+      if(box) box.classList.toggle("open");
+    };
+  });
+  $("#newExamBtn").onclick = () => {
+    state.lastReport = null;
+    state.step = 1;
+    render();
+  };
+}
+
+function renderAdmin(){
+  const db = loadStore();
+  $("#app").innerHTML = `
+    <div class="warn-bar">
+      লগ-ইন ছাড়াই নতুন প্রশ্ন যুক্ত করতে পারবে, কিন্তু কোনো প্রশ্ন বা পরীক্ষা ডিলিট করার অপশন এই পোর্টালে নেই (Add-Only)।
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">নতুন MCQ প্রশ্ন যুক্ত করো</h2>
+      <div class="grid-2">
+        <div>
+          <label>বিষয়</label>
+          <select id="admSub">
+            ${SUBJECT_CATALOG.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label>অধ্যায়</label>
+          <input id="admCh" placeholder="যেমন: কোষ ও কোষের গঠন">
+        </div>
+        <div>
+          <label>স্ট্যান্ডার্ড</label>
+          <select id="admStd">
+            <option value="Medical">Medical</option>
+            <option value="Academic">Academic</option>
+            <option value="Varsity">Varsity</option>
+            <option value="Engineering">Engineering</option>
+          </select>
+        </div>
+      </div>
+
+      <label>বাল্ক প্রশ্ন (প্রতি লাইনে একটি): প্রশ্ন | অপশন ক | অপশন খ | অপশন গ | অপশন ঘ | সঠিক উত্তর (1-4 বা ক-ঘ) | ব্যাখ্যা</label>
+      <input type="file" id="admFile" accept=".csv,.txt">
+      <textarea id="admBulk" rows="6" placeholder="নিচের কোন আয়নটি সর্বাপেক্ষা মন্থর গতিতে শোষিত হয়? | K⁺ | NO₃⁻ | Ca²⁺ | PO₄³⁻ | 3 | K⁺ ও NO₃⁻ দ্রুত এবং Ca²⁺ ও SO₄²⁻ মন্থর গতিতে শোষিত হয়।"></textarea>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnSaveQ">প্রশ্ন যুক্ত করো</button>
+        <span id="admStatus" class="mute" style="font-weight:700"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">মোট সংরক্ষিত প্রশ্ন: ${db.questions.length}টি (Add-Only)</div>
+      ${db.questions.slice(0, 12).map((q, idx) => `
+        <div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:14px">
+          <b>${idx + 1}. ${esc(q.q)}</b>
+          <div class="mute">${esc(q.subject)} · ${esc(q.chapter)} · ${esc(q.standard)}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  $("#admFile").onchange = async ev => {
+    const f = ev.target.files?.[0];
+    if(f) $("#admBulk").value = await f.text();
+  };
+
+  $("#btnSaveQ").onclick = () => {
+    const sub = $("#admSub").value;
+    const ch = ($("#admCh").value || "").trim() || "সাধারণ অধ্যায়";
+    const std = $("#admStd").value;
+    const raw = ($("#admBulk").value || "").trim();
+    const sep = raw.includes("|") ? "|" : ",";
+
+    const parseAns = val => {
+      const v = String(val ?? "").trim();
+      const bnIdx = "কখগঘ".indexOf(v);
+      if(bnIdx >= 0) return bnIdx;
+      const enIdx = "ABCDabcd".indexOf(v);
+      if(enIdx >= 0) return enIdx % 4;
+      const num = parseInt(v, 10);
+      if(!isNaN(num)) return Math.min(3, Math.max(0, num - 1));
+      return 0;
+    };
+
+    const lines = raw.split(/?
+/)
+      .map(l => l.split(sep).map(x => x.trim()))
+      .filter(p => p.length >= 6 && p[0] && p[1] && p[2] && p[3] && p[4])
+      .map((p, i) => ({
+        id: "custom_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
+        subject: sub,
+        chapter: ch,
+        standard: std,
+        type: "MCQ",
+        q: p[0],
+        o: p.slice(1, 5),
+        a: parseAns(p[5]),
+        e: p.slice(6).join(sep).trim()
+      }));
+
+    if(!lines.length){
+      $("#admStatus").style.color = "var(--bad)";
+      $("#admStatus").textContent = "অন্তত ১টি সঠিক ফরম্যাটের প্রশ্ন লাইন লিখো।";
+      return;
+    }
+
+    const curDb = loadStore();
+    curDb.questions = [...lines, ...curDb.questions];
+    saveStore(curDb);
+    renderAdmin();
+    $("#admStatus").style.color = "var(--ok)";
+    $("#admStatus").textContent = `${lines.length}টি নতুন প্রশ্ন সফলভাবে যুক্ত হয়েছে!`;
+  };
+}
+
+$("#goHome").onclick = () => {
+  state.page = "exam";
+  state.step = 1;
+  state.examSession = null;
+  state.lastReport = null;
+  render();
+};
+$("#navExam").onclick = () => { state.page = "exam"; render(); };
+$("#navAdmin").onclick = () => { state.page = "admin"; render(); };
+$("#toggleTheme").onclick = () => document.body.classList.toggle("dark");
+
+render();
+</script>
+</body>
+</html>
